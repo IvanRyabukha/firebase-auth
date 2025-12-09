@@ -2,6 +2,7 @@ export class PagesConfig {
   static HOME = "/";
   static LOGIN = "/login";
   static REGISTER = "/register";
+  static PROFILE = "/profile";
 
   // static PLAYLIST(id: string) {
   //   return `/playlist/${id}`;

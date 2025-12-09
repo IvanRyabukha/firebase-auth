@@ -2,7 +2,7 @@ export function Home() {
   return (
     <div className="p-5 m-4 bg-secondary rounded-3">
       <div className="container-fluid py-5">
-        <h1 className="display-5 fw-bold">Hello, world!</h1>
+        <h1 className="display-5 fw-bold">Hello, This Home Page!</h1>
         <p className="col-md-8 fs-4">
           This is a simple hero unit, a simple jumbotron-style component for calling extra attention to featured content or information.
         </p>

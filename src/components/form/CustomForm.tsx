@@ -1,4 +1,4 @@
-import { Button, Card, Form } from 'react-bootstrap';
+import { Button, Card, Form, Spinner } from 'react-bootstrap';
 import { Link } from 'react-router-dom';
 
 interface Props {
@@ -7,26 +7,56 @@ interface Props {
   descriptionLabel: string;
   linkLabel: string;
   path: string;
+  email: string;
+  setEmail: (email: string) => void;
+  password: string;
+  setPassword: (password: string) => void;
+  isLoading: boolean;
+  onSubmin: () => void;
 }
 
-export function CustomForm({ title, buttonLabel, descriptionLabel, linkLabel, path }: Props) {
+export function CustomForm({
+  title,
+  buttonLabel,
+  descriptionLabel,
+  linkLabel,
+  path,
+  isLoading,
+  onSubmin,
+  email,
+  setEmail,
+  password,
+  setPassword
+}: Props) {
   return (
     <Card className="shadow-sm">
       <Card.Body>
         <h2 className="mb-3 text-center">{title}</h2>
-        <Form>
+        <Form onSubmit={(e) => {
+          e.preventDefault();
+          onSubmin();
+        }}>
           <Form.Group className="mb-3" controlId="formBasicEmail">
             <Form.Label>Email address</Form.Label>
-            <Form.Control type="email" placeholder="Enter email" />
+            <Form.Control
+              type="email"
+              placeholder="Enter email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}/>
           </Form.Group>
 
           <Form.Group className="mb-3" controlId="formBasicPassword">
             <Form.Label>Password</Form.Label>
-            <Form.Control type="password" placeholder="Password" />
+            <Form.Control
+              type="password"
+              placeholder="Password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+            />
           </Form.Group>
 
           <Button variant="primary" type="submit" className="w-100 mb-2">
-            {buttonLabel}
+            {isLoading ? <Spinner size='sm' role='status' animation='border'/> : buttonLabel}
           </Button>
 
           <div className="text-center">
